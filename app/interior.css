@@ -9,7 +9,7 @@
   max-width: none;
   padding: 40px 40px 80px;
   border-radius: 16px;
-  background: linear-gradient(180deg, #001734b3 0%, #001734b3 80%, #00173433 100%), url('/images/findelio-alpine-landscape.webp') center bottom / cover no-repeat;
+  background: linear-gradient(180deg, #001734b3 0%, #001734b3 80%, #00173433 100%), url('../public/images/findelio-alpine-landscape.webp') center bottom / cover no-repeat;
   color: white;
 }
 .page-hero .eyebrow { margin: 0; color: #b8dfff; font-size: 11px; letter-spacing: 0.1em; }

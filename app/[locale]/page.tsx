@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import landscape from "@/public/images/findelio-alpine-landscape.webp";
+import mobileLandscape from "@/public/images/findelio-alpine-landscape-mobile.webp";
 import { Suspense } from "react";
+import { preload } from "react-dom";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import SiteHeader from "@/components/site-header";
@@ -12,6 +16,8 @@ import { buildPageMetadata, getSiteUrl, localizedUrl } from "@/lib/seo";
 type HomePageProps = {
   params: Promise<{ locale: AppLocale }>;
 };
+
+const mobileLandscapeMedia = "(max-width: 600px)";
 
 export async function generateMetadata({
   params,
@@ -27,6 +33,8 @@ export async function generateMetadata({
 }
 
 export default async function HomePage({ params }: HomePageProps) {
+  preload(mobileLandscape.src, { as: "image", fetchPriority: "high", media: mobileLandscapeMedia });
+  preload(landscape.src, { as: "image", fetchPriority: "high", media: "(width > 600px)" });
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Home");
@@ -52,6 +60,18 @@ export default async function HomePage({ params }: HomePageProps) {
       <SiteHeader />
       <main className="page-shell home-design">
         <section className="home-hero">
+          <picture>
+            <source media={mobileLandscapeMedia} srcSet={mobileLandscape.src} />
+            <Image
+              src={landscape}
+              alt=""
+              fill
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+              className="home-hero-landscape"
+            />
+          </picture>
           <div className="site-container home-hero-grid">
             <div className="home-hero-copy">
               <p className="eyebrow">{t("eyebrow")}</p>

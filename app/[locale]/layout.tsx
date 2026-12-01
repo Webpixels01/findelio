@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "@fontsource-variable/roboto-condensed";
 import "../globals.css";
 import "../interior.css";
 import "../dark-mode.css";
@@ -22,10 +21,25 @@ import {
 } from "@/lib/seo";
 
 const directoryFont = localFont({
-  src: "../../public/fonts/InterVariable.woff2",
+  src: "../../public/fonts/InterVariable-ui.woff2",
   variable: "--font-directory",
   display: "swap",
   weight: "100 900",
+  adjustFontFallback: false,
+});
+
+// Company names and other content can use glyphs outside the UI subset.
+const directoryFontExtended = localFont({
+  src: "../../public/fonts/InterVariable.woff2",
+  variable: "--font-directory-extended",
+  display: "swap",
+  weight: "100 900",
+  preload: false,
+  // Inter has no emoji glyphs. Let the platform draw them without fetching this file.
+  declarations: [{
+    prop: "unicode-range",
+    value: "U+0000-052F,U+0E3F,U+1D00-27FF,U+2900-2EFF,U+A600-A7FF,U+A900-A9FF,U+E000-E2FF,U+EE00-EEFF,U+F600-F6FF,U+FE00-FEFF,U+1F12F-1F149,U+1F16A-1F16B,U+1F850,U+1F852",
+  }],
 });
 
 export function generateStaticParams() {
@@ -117,7 +131,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   };
 
   return (
-    <html lang={htmlLanguageTags[locale]} className={directoryFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={htmlLanguageTags[locale]} className={`${directoryFont.variable} ${directoryFontExtended.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script id="findelio-theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <GoogleAnalytics />

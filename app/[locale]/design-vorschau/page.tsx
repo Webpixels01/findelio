@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/roboto-condensed";
 import { notFound } from "next/navigation";
 import DesignPreview from "./preview";
 

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import footerLogo from "@/public/findelio-logo-dark.svg";
 import { Link } from "@/i18n/navigation";
 
 export default async function SiteFooter() {
@@ -10,7 +11,7 @@ export default async function SiteFooter() {
       <div className="site-container grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex">
-            <Image src="/findelio-logo-dark.svg" alt="Findelio" width={150} height={45} unoptimized />
+            <Image src={footerLogo} alt="Findelio" width={150} height={45} unoptimized />
           </Link>
           <p className="mt-3 max-w-md text-white/70">{t("tagline")}</p>
         </div>
