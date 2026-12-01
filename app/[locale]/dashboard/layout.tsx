@@ -64,7 +64,7 @@ export default async function DashboardLayout({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-10 sm:py-12">
+      <main className="page-shell workspace-page bg-[var(--surface)] py-10 sm:py-12">
         <div className="site-container">
           <div className="mb-8">
             <DashboardNav canReviewListings={canReviewListings} canManageReferrals={referralAdmin} canManagePremium={premiumAdmin} />

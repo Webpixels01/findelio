@@ -27,7 +27,7 @@
     "companiesDescription": "Dobra povezava se začne tukaj. Poiščite podjetja, ki govorijo vaš jezik.",
     "companiesAll": "Prikaži vsa podjetja",
     "eyebrow": "Večjezična podjetja v Švici",
-    "title": "Poiščite podjetja, ki govorijo vaš jezik.",
+    "title": "Poiščite podjetja, ki <accent>govorijo vaš jezik.</accent>",
     "description": "Iščite po jeziku, dejavnosti in lokaciji ter poiščite primerna podjetja v svoji bližini.",
     "howTitle": "Kako deluje Findelio",
     "howDescription": "Poiščite pravo podjetje v treh preprostih korakih.",
@@ -42,6 +42,7 @@
     "ctaButton": "Dodajte podjetje"
   },
   "Search": {
+    "title": "Koga iščete?",
     "keyword": "Ime podjetja ali ključna beseda",
     "keywordPlaceholder": "npr. Müller, računovodstvo ali avtomehanik",
     "keywordHelp": "Neobvezno. Iščite po imenih podjetij, dejavnostih ali opisih.",

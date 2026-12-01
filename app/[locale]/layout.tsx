@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "@fontsource-variable/roboto-condensed";
 import "../globals.css";
+import "../interior.css";
 import "../dark-mode.css";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -18,6 +20,13 @@ import {
   getSiteUrl,
   htmlLanguageTags,
 } from "@/lib/seo";
+
+const directoryFont = localFont({
+  src: "../../public/fonts/InterVariable.woff2",
+  variable: "--font-directory",
+  display: "swap",
+  weight: "100 900",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -108,7 +117,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   };
 
   return (
-    <html lang={htmlLanguageTags[locale]} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={htmlLanguageTags[locale]} className={directoryFont.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script id="findelio-theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <GoogleAnalytics />

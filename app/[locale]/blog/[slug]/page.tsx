@@ -135,9 +135,9 @@ export default async function BlogArticlePage({
     <>
       <SiteHeader />
       <StructuredData data={structuredData} />
-      <main className="page-shell bg-white">
+      <main className="page-shell blog-article bg-white">
         <article>
-          <header className="border-b border-[var(--border)] bg-[var(--surface)] py-12 sm:py-16">
+          <header className="page-hero page-hero--full">
             <div className="site-container max-w-4xl">
               <nav aria-label={t("breadcrumbs")} className="text-sm font-bold text-[var(--muted)]">
                 <Link href="/" className="hover:text-[var(--accent)]">
@@ -153,7 +153,7 @@ export default async function BlogArticlePage({
                 {post.category ? (
                   <Link
                     href={`/blog?category=${encodeURIComponent(post.category.trim())}`}
-                    className="inline-flex min-h-11 items-center rounded-full bg-[#eaf5ff] px-3 text-[var(--accent)] transition-colors hover:bg-[#d7ebff] hover:text-[var(--foreground)]"
+                    className="page-category inline-flex min-h-11 items-center rounded-full bg-[#eaf5ff] px-3 text-[var(--accent)] transition-colors hover:bg-[#d7ebff] hover:text-[var(--foreground)]"
                   >
                     {post.category}
                   </Link>

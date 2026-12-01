@@ -27,7 +27,7 @@
     "companiesDescription": "Uma boa ligação começa aqui. Encontra empresas que falam a tua língua.",
     "companiesAll": "Ver todas as empresas",
     "eyebrow": "Empresas multilingues na Suíça",
-    "title": "Encontre empresas que falam a sua língua.",
+    "title": "Encontre empresas que <accent>falam a sua língua.</accent>",
     "description": "Pesquise por língua, setor e localização e encontre empresas adequadas perto de si.",
     "howTitle": "Como funciona a Findelio",
     "howDescription": "Três passos simples para encontrar a empresa certa.",
@@ -42,6 +42,7 @@
     "ctaButton": "Registar empresa"
   },
   "Search": {
+    "title": "Quem procura?",
     "keyword": "Nome da empresa ou palavra-chave",
     "keywordPlaceholder": "p. ex. Müller, contabilidade ou reparação automóvel",
     "keywordHelp": "Opcional. Pesquisa por nome da empresa, setor ou descrição.",

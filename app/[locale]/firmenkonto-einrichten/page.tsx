@@ -38,9 +38,9 @@ export default async function AccountSetupPage({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-12 sm:py-16">
-        <div className="site-container max-w-2xl">
-          <header className="text-center">
+      <main className="page-shell public-page auth-page bg-[var(--surface)] py-12 sm:py-16">
+        <div className="site-container">
+          <header className="page-hero text-center">
             <p className="eyebrow">{t("eyebrow")}</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
               {t("title")}

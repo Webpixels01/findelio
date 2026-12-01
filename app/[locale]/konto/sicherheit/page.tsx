@@ -22,7 +22,7 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
   ]);
   return <>
     <SiteHeader />
-    <main className="page-shell bg-[var(--surface)] py-10 sm:py-12">
+    <main className="page-shell workspace-page bg-[var(--surface)] py-10 sm:py-12">
       <div className="site-container max-w-2xl">
         <Link href="/dashboard" className="text-sm font-bold text-[var(--muted)]">{t("back")}</Link>
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight">{t("title")}</h1>

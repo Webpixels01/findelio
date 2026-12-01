@@ -367,7 +367,7 @@ export default async function CompanyPage({
       <StructuredData data={[businessData, breadcrumbData]} />
       <SiteHeader />
 
-      <main className="page-shell bg-[var(--surface)] py-12 lg:py-16">
+      <main className="page-shell public-page profile-page bg-[var(--surface)] py-12 lg:py-16">
         <ListingMetricsTracker listingIds={[company.id]} event="profile_views" />
         {company.premium_features_enabled && posts.length > 0 && (
           <ListingMetricsTracker listingIds={[company.id]} event="post_views" />
@@ -385,14 +385,14 @@ export default async function CompanyPage({
 
           <div className="mt-7 grid gap-7 lg:grid-cols-[1.5fr_0.8fr]">
             <article className="rounded-3xl border border-[var(--border)] bg-white p-7 md:p-10">
-              <div className="flex items-start gap-5">
+              <header className="page-hero profile-heading flex">
                 <CompanyLogo
                   fileId={company.logo}
                   name={company.name}
                   size="detail"
                 />
 
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
                     <h1 className="text-3xl font-extrabold sm:text-4xl">
                       {company.name}
@@ -411,9 +411,9 @@ export default async function CompanyPage({
                     <Link
                       href={`/unternehmen?branche=${encodeURIComponent(
                         primaryIndustry.code,
-                      )}`}
+                      )}#suchergebnisse`}
                       locale={locale}
-                      className="mt-2 inline-flex font-bold text-[var(--accent)] hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+                      className="profile-category mt-2 inline-flex font-bold text-[var(--accent)] hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
                     >
                       {primaryIndustry.name}
                     </Link>
@@ -423,7 +423,7 @@ export default async function CompanyPage({
                     {company.city}, {company.canton.name}
                   </p>
                 </div>
-              </div>
+              </header>
 
               {description && (
                 <div className="mt-9 border-t border-[var(--border)] pt-8">
@@ -431,7 +431,7 @@ export default async function CompanyPage({
                     {t("about")}
                   </h2>
 
-                  <p className="mt-4 whitespace-pre-line text-lg leading-8 text-[var(--muted)]">
+                  <p className="profile-description mt-4 whitespace-pre-line text-lg leading-8 text-[var(--muted)]">
                     {description}
                   </p>
                 </div>

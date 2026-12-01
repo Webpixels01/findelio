@@ -53,7 +53,7 @@ export default function DirectoryKeywordSearch({ locale, defaultValue = '' }: { 
   return <div className="directory-keyword field-group">
     <label className="field-label" htmlFor={id}>{t('keyword')}</label>
     <div className="directory-keyword-input">
-    <input ref={input} id={id} name="q" type="search" maxLength={200} value={query}
+    <input ref={input} id={id} name="q" type="search" maxLength={200} value={query} enterKeyHint="search"
       placeholder={t('keywordPlaceholder')} className="field-control" autoComplete="off"
       role="combobox" aria-autocomplete="list" aria-expanded={visible} aria-controls={`${id}-options`}
       aria-activedescendant={visible && active >= 0 ? `${id}-${active}` : undefined} aria-describedby={`${id}-help`}

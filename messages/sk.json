@@ -27,7 +27,7 @@
     "companiesDescription": "Tu sa začína dobré spojenie. Nájdite firmy, ktoré hovoria vaším jazykom.",
     "companiesAll": "Zobraziť všetky firmy",
     "eyebrow": "Viacjazyčné firmy vo Švajčiarsku",
-    "title": "Nájdite firmy, ktoré hovoria vaším jazykom.",
+    "title": "Nájdite firmy, ktoré <accent>hovoria vaším jazykom.</accent>",
     "description": "Vyhľadávajte podľa jazyka, odvetvia a lokality a nájdite vhodné firmy vo svojom okolí.",
     "howTitle": "Ako funguje Findelio",
     "howDescription": "K vhodnej firme v troch jednoduchých krokoch.",
@@ -42,6 +42,7 @@
     "ctaButton": "Pridať firmu"
   },
   "Search": {
+    "title": "Koho hľadáte?",
     "keyword": "Názov firmy alebo kľúčové slovo",
     "keywordPlaceholder": "napr. Müller, účtovníctvo alebo autoservis",
     "keywordHelp": "Nepovinné. Hľadajte podľa názvu firmy, odvetvia alebo popisu.",

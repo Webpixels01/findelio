@@ -58,7 +58,7 @@ export default async function CompanyCard({
             <Link
               href={`/unternehmen?branche=${encodeURIComponent(
                 primaryIndustry.code,
-              )}`}
+              )}#suchergebnisse`}
               locale={locale}
               className="mt-1 inline-flex text-sm font-semibold text-[var(--accent)] hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
             >

@@ -38,7 +38,7 @@ export default function DashboardNav({
 
   return (
     <nav
-      className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-white p-2 shadow-lg shadow-[#001734]/5"
+      className="dashboard-nav overflow-x-auto rounded-2xl border border-[var(--border)] bg-white p-2 shadow-lg shadow-[#001734]/5"
       aria-label={t("label")}
     >
       <div className="flex min-w-max gap-1">

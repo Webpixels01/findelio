@@ -27,7 +27,7 @@
     "companiesDescription": "Itt kezdődik egy jó kapcsolat. Találj olyan vállalkozásokat, amelyek beszélik a nyelvedet.",
     "companiesAll": "Összes vállalkozás megtekintése",
     "eyebrow": "Többnyelvű vállalkozások Svájcban",
-    "title": "Találjon az Ön nyelvén beszélő vállalkozásokat.",
+    "title": "Találjon <accent>az Ön nyelvén beszélő</accent> vállalkozásokat.",
     "description": "Keressen nyelv, ágazat és hely szerint, és találja meg a megfelelő céget a közelében.",
     "howTitle": "Így működik a Findelio",
     "howDescription": "Három egyszerű lépés a megfelelő céghez.",
@@ -42,6 +42,7 @@
     "ctaButton": "Cég hozzáadása"
   },
   "Search": {
+    "title": "Kit keres?",
     "keyword": "Cégnév vagy kulcsszó",
     "keywordPlaceholder": "pl. Müller, könyvelés vagy autójavítás",
     "keywordHelp": "Nem kötelező. Keresés cégnév, ágazat vagy leírás alapján.",

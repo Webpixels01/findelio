@@ -30,7 +30,7 @@ export default function BlogPostCard({
 
   return (
     <article
-      className={`group overflow-hidden rounded-3xl border border-[var(--border)] bg-white shadow-lg shadow-[#001734]/5 transition duration-200 hover:-translate-y-1 hover:border-[#b9d9f8] hover:shadow-xl hover:shadow-[#001734]/8 motion-reduce:transition-none motion-reduce:hover:transform-none ${
+      className={`blog-post-card group overflow-hidden rounded-3xl border border-[var(--border)] bg-white shadow-lg shadow-[#001734]/5 transition duration-200 hover:-translate-y-1 hover:border-[#b9d9f8] hover:shadow-xl hover:shadow-[#001734]/8 motion-reduce:transition-none motion-reduce:hover:transform-none ${
         featured ? "lg:grid lg:grid-cols-[1.12fr_0.88fr]" : "flex flex-col"
       }`}
     >

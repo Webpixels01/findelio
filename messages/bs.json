@@ -27,7 +27,7 @@
     "companiesDescription": "Dobra veza počinje ovdje. Pronađite firme koje govore vaš jezik.",
     "companiesAll": "Prikaži sve firme",
     "eyebrow": "Višejezične firme u Švicarskoj",
-    "title": "Pronađite firme koje govore vaš jezik.",
+    "title": "Pronađite firme koje govore <accent>vaš jezik.</accent>",
     "description": "Pretražujte prema jeziku, djelatnosti i lokaciji kako biste pronašli odgovarajuće firme u vašoj blizini.",
     "howTitle": "Kako funkcionira Findelio",
     "howDescription": "Pronađite pravu firmu u tri jednostavna koraka.",
@@ -42,6 +42,7 @@
     "ctaButton": "Dodaj firmu"
   },
   "Search": {
+    "title": "Koga tražite?",
     "keyword": "Naziv firme ili ključna riječ",
     "keywordPlaceholder": "npr. Müller, računovodstvo ili popravak automobila",
     "keywordHelp": "Neobavezno. Pretražite nazive firmi, djelatnosti ili opise.",

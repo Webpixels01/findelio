@@ -38,18 +38,20 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-14 sm:py-20">
+      <main className="page-shell public-page legal-page bg-[var(--surface)] py-14 sm:py-20">
         <article className="site-container max-w-4xl">
-          <p className="eyebrow">{t("legalEyebrow")}</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {t("privacyTitle")}
-          </h1>
-          <p className="mt-5 text-sm font-bold text-[var(--muted)]">
-            {t("lastUpdated")}
-          </p>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
-            {t("privacyIntro")}
-          </p>
+          <header className="page-hero">
+            <p className="eyebrow">{t("legalEyebrow")}</p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {t("privacyTitle")}
+            </h1>
+            <p className="mt-5 text-sm font-bold text-[var(--muted)]">
+              {t("lastUpdated")}
+            </p>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
+              {t("privacyIntro")}
+            </p>
+          </header>
 
           <div className="mt-10 space-y-6">
             <PrivacySection title={t("controllerTitle")}>

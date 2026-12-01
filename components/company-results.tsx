@@ -67,23 +67,23 @@ export default function CompanyResults({ initial, locale, filters, children }: {
   }, [hasMore, loading, error, loadMore]);
 
   return <>
-    <p className="mt-3 text-lg text-[var(--muted)]" aria-live="polite">{t("count", { count: total })}</p>
     {children}
+    <p id="suchergebnisse" className="directory-results-count" tabIndex={-1} aria-live="polite">{t("count", { count: total })}</p>
     {items.length ? <div className="mt-10 grid gap-6 lg:grid-cols-2" aria-busy={loading}>
       {items.map((item) => <Fragment key={item.id}>{item.card}</Fragment>)}
     </div> : <div className="mt-10 rounded-3xl border border-dashed border-[#b9c9d9] bg-white p-10 text-center">
       <p className="text-xl font-bold">{t("noResults")}</p>
       {filters.q && [filters.sprache, filters.branche, filters.kanton, filters.ort].some(Boolean) &&
-        <Link href={listingPageHref({ q: filters.q }, 1)} locale={locale} className="secondary-button mt-6 mr-3 h-11 px-5">{t("relaxFilters")}</Link>}
-      <Link href="/unternehmen" locale={locale} className="primary-button mt-6 h-11 px-5">{t("clearFilters")}</Link>
+        <Link href={`${listingPageHref({ q: filters.q }, 1)}#suchergebnisse`} locale={locale} className="secondary-button mt-6 mr-3 h-11 px-5">{t("relaxFilters")}</Link>}
+      <Link href="/unternehmen#suchergebnisse" locale={locale} className="primary-button mt-6 h-11 px-5">{t("clearFilters")}</Link>
     </div>}
     <div ref={sentinel} className="mt-8 text-center">
       <p role="status" className="text-[var(--muted)]">{loading ? t("loadingMore") : ""}</p>
       {error && <p role="alert" className="mb-3 text-red-700">{t("loadError")}</p>}
       <nav aria-label={t("pagination")} className="flex justify-center gap-4">
-        {initial.page > 1 && <Link href={listingPageHref(filters, initial.page - 1)} locale={locale} prefetch={false} className="secondary-button h-11 px-5">{t("previousPage")}</Link>}
+        {initial.page > 1 && <Link href={`${listingPageHref(filters, initial.page - 1)}#suchergebnisse`} locale={locale} prefetch={false} className="secondary-button h-11 px-5">{t("previousPage")}</Link>}
         {hasMore && <Link
-          href={listingPageHref(filters, page + 1)} locale={locale} prefetch={false}
+          href={`${listingPageHref(filters, page + 1)}#suchergebnisse`} locale={locale} prefetch={false}
           className="secondary-button h-11 px-5" aria-disabled={loading}
           onClick={(event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;

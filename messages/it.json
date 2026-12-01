@@ -27,7 +27,7 @@
     "companiesDescription": "Una buona intesa inizia qui. Trova aziende che parlano la tua lingua.",
     "companiesAll": "Vedi tutte le aziende",
     "eyebrow": "Aziende multilingue in Svizzera",
-    "title": "Trova aziende che parlano la tua lingua.",
+    "title": "Trova aziende che <accent>parlano la tua lingua.</accent>",
     "description": "Cerca per lingua, settore e località per trovare le aziende giuste vicino a te.",
     "howTitle": "Come funziona Findelio",
     "howDescription": "Trova l’azienda giusta in tre semplici passaggi.",
@@ -42,6 +42,7 @@
     "ctaButton": "Registra un’azienda"
   },
   "Search": {
+    "title": "Chi cerchi?",
     "keyword": "Nome dell’azienda o parola chiave",
     "keywordPlaceholder": "es. Müller, contabilità o riparazione auto",
     "keywordHelp": "Facoltativo. Cerca tra nomi di aziende, settori o descrizioni.",

@@ -27,7 +27,7 @@
     "companiesDescription": "Một kết nối tốt bắt đầu từ đây. Tìm doanh nghiệp nói ngôn ngữ của bạn.",
     "companiesAll": "Xem tất cả doanh nghiệp",
     "eyebrow": "Doanh nghiệp đa ngôn ngữ tại Thụy Sĩ",
-    "title": "Tìm doanh nghiệp nói ngôn ngữ của bạn.",
+    "title": "Tìm doanh nghiệp <accent>nói ngôn ngữ của bạn.</accent>",
     "description": "Tìm theo ngôn ngữ, ngành nghề và địa điểm để tìm doanh nghiệp phù hợp gần bạn.",
     "howTitle": "Findelio hoạt động như thế nào",
     "howDescription": "Tìm doanh nghiệp phù hợp chỉ với ba bước đơn giản.",
@@ -42,6 +42,7 @@
     "ctaButton": "Đăng ký doanh nghiệp"
   },
   "Search": {
+    "title": "Bạn đang tìm ai?",
     "keyword": "Tên doanh nghiệp hoặc từ khóa",
     "keywordPlaceholder": "ví dụ: Müller, kế toán hoặc sửa chữa ô tô",
     "keywordHelp": "Không bắt buộc. Tìm theo tên doanh nghiệp, ngành nghề hoặc mô tả.",

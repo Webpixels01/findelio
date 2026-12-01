@@ -52,22 +52,19 @@ export default async function HomePage({ params }: HomePageProps) {
       <SiteHeader />
       <main className="page-shell home-design">
         <section className="home-hero">
-          <div className="site-container">
-            <div className="home-hero-top">
-              <div className="home-hero-copy">
-                <p className="eyebrow">{t("eyebrow")}</p>
-                <h1>{t("title")}</h1>
-                <p className="home-intro">{t("description")}</p>
-              </div>
-              <div className="home-language-art" aria-hidden="true">
-                <span>Ciao!</span>
-                <span>Grüezi.</span>
-                <span>Olá!</span>
-              </div>
+          <div className="site-container home-hero-grid">
+            <div className="home-hero-copy">
+              <p className="eyebrow">{t("eyebrow")}</p>
+              <h1>{t.rich("title", { accent: (text) => <span>{text}</span> })}</h1>
+              <p className="home-intro">{t("description")}</p>
             </div>
             <SearchForm locale={locale} />
           </div>
         </section>
+
+        <div className="home-greetings" aria-hidden="true">
+          <div className="site-container"><span>Grüezi.</span><span>Ciao.</span><span>Bonjour.</span><span>Olá.</span></div>
+        </div>
 
         <Suspense fallback={null}>
           <HomeCompanies locale={locale} />

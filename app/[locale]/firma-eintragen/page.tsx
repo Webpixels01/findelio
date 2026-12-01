@@ -96,9 +96,9 @@ export default async function RegisterPage({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-12 lg:py-16">
-        <div className="site-container max-w-3xl">
-          <div className="text-center">
+      <main className="page-shell public-page auth-page bg-[var(--surface)] py-12 lg:py-16">
+        <div className="site-container">
+          <div className="page-hero text-center">
             <p className="eyebrow">
               {invitation ? invitationT("eyebrow") : t("eyebrow")}
             </p>
@@ -109,7 +109,7 @@ export default async function RegisterPage({
               {description}
             </p>
           </div>
-          <div className="mt-9">
+          <div className="auth-content">
             <RegisterForm
               initialEmail={
                 invitation?.email ??

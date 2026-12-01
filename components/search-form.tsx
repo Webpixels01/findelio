@@ -34,10 +34,14 @@ export default async function SearchForm({
 
   return (
     <form
-      action={`/${locale}/unternehmen`}
+      action={`/${locale}/unternehmen#suchergebnisse`}
       method="get"
+      role="search"
+      aria-label={t("title")}
       className={compact ? "directory-search directory-search-compact" : "directory-search"}
     >
+      {!compact && <h2 className="directory-search-title">{t("title")}</h2>}
+      <DirectoryKeywordSearch key={values.q ?? ""} locale={locale} defaultValue={values.q} />
       <label className="field-group">
         <span className="field-label">{t("language")}</span>
 
@@ -105,15 +109,13 @@ export default async function SearchForm({
           defaultValue={values.ort ?? ""}
           placeholder={t("locationPlaceholder")}
           className="field-control"
+          enterKeyHint="search"
         />
       </label>
 
-      <div className="directory-keyword-row">
-        <DirectoryKeywordSearch key={values.q ?? ""} locale={locale} defaultValue={values.q} />
-        <button type="submit" className="primary-button search-submit mt-auto px-5">
-          {t("submit")}
-        </button>
-      </div>
+      <button type="submit" className="primary-button search-submit">
+        {t("submit")} <span aria-hidden="true">→</span>
+      </button>
     </form>
   );
 }

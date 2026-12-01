@@ -65,7 +65,7 @@ export default async function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={t("navigation")}>
+        <nav className="hidden items-center gap-7 xl:flex" aria-label={t("navigation")}>
           <Link
             href="/"
             aria-label={t("home")}
@@ -77,7 +77,7 @@ export default async function SiteHeader() {
           <Link href="/unternehmen" className="nav-link">
             {t("findCompanies")}
           </Link>
-          <Link href="/firma-eintragen" className="nav-link">
+          <Link href="/firma-eintragen" className="nav-link header-company-link">
             {t("registerCompany")}
           </Link>
           <Link href="/blog" className="nav-link">
@@ -100,7 +100,7 @@ export default async function SiteHeader() {
           <LanguageSwitcher ariaLabel={t("selectLanguage")} />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 xl:hidden">
           <ThemeToggle />
           <LanguageSwitcher ariaLabel={t("selectLanguage")} />
           <details className="group relative">

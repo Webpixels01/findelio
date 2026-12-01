@@ -30,15 +30,17 @@ export default async function ImprintPage({ params }: ImprintPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-14 sm:py-20">
+      <main className="page-shell public-page legal-page bg-[var(--surface)] py-14 sm:py-20">
         <article className="site-container max-w-4xl">
-          <p className="eyebrow">{t("legalEyebrow")}</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {t("imprintTitle")}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
-            {t("imprintIntro")}
-          </p>
+          <header className="page-hero">
+            <p className="eyebrow">{t("legalEyebrow")}</p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {t("imprintTitle")}
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted)]">
+              {t("imprintIntro")}
+            </p>
+          </header>
 
           <div className="mt-10 space-y-6">
             <section className="rounded-3xl border border-[var(--border)] bg-white p-7 sm:p-9">

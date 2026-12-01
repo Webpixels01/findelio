@@ -27,7 +27,7 @@
     "companiesDescription": "Dobra veza počinje ovde. Pronađite preduzeća koja govore vaš jezik.",
     "companiesAll": "Prikaži sva preduzeća",
     "eyebrow": "Višejezična preduzeća u Švajcarskoj",
-    "title": "Pronađite preduzeća koja govore vaš jezik.",
+    "title": "Pronađite preduzeća koja govore <accent>vaš jezik.</accent>",
     "description": "Pretražujte po jeziku, delatnosti i lokaciji i pronađite odgovarajuća preduzeća u svojoj blizini.",
     "howTitle": "Kako Findelio funkcioniše",
     "howDescription": "Pronađite pravo preduzeće u tri jednostavna koraka.",
@@ -42,6 +42,7 @@
     "ctaButton": "Dodajte preduzeće"
   },
   "Search": {
+    "title": "Koga tražite?",
     "keyword": "Naziv firme ili ključna reč",
     "keywordPlaceholder": "npr. Müller, računovodstvo ili auto-servis",
     "keywordHelp": "Nije obavezno. Pretražujte nazive firmi, delatnosti ili opise.",

@@ -27,7 +27,7 @@
     "companiesDescription": "A good connection starts here. Find businesses that speak your language.",
     "companiesAll": "View all businesses",
     "eyebrow": "Multilingual businesses in Switzerland",
-    "title": "Find businesses that speak your language.",
+    "title": "Find businesses that <accent>speak your language.</accent>",
     "description": "Search by language, industry and location to find suitable businesses near you.",
     "howTitle": "How Findelio works",
     "howDescription": "Find the right business in three simple steps.",
@@ -42,6 +42,7 @@
     "ctaButton": "List a business"
   },
   "Search": {
+    "title": "Who are you looking for?",
     "keyword": "Company name or keyword",
     "keywordPlaceholder": "e.g. Müller, accounting or car repairs",
     "keywordHelp": "Optional. Search company names, industries or descriptions.",

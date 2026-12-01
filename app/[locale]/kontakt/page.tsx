@@ -31,9 +31,9 @@ export default async function ContactPage({ params }: ContactPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-14 sm:py-20">
+      <main className="page-shell public-page bg-[var(--surface)] py-14 sm:py-20">
         <div className="site-container">
-          <div className="max-w-3xl">
+          <div className="page-hero">
             <p className="eyebrow">{t("eyebrow")}</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
               {t("title")}

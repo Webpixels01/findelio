@@ -52,9 +52,9 @@ export default async function CompanyGuidePage({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-14 sm:py-20">
+      <main className="page-shell public-page bg-[var(--surface)] py-14 sm:py-20">
         <div className="site-container">
-          <header className="mx-auto max-w-4xl text-center">
+          <header className="page-hero text-center">
             <p className="eyebrow">{t("eyebrow")}</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl">
               {t("title")}

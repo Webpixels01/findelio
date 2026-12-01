@@ -18,14 +18,14 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <SiteHeader />
-      <main className="page-shell bg-[var(--surface)] py-16">
-        <div className="site-container max-w-lg">
-          <div className="text-center">
+      <main className="page-shell public-page auth-page bg-[var(--surface)] py-16">
+        <div className="site-container">
+          <div className="page-hero text-center">
             <p className="eyebrow">{tv("account")}</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight">{t("title")}</h1>
             <p className="mt-4 text-lg text-[var(--muted)]">{tv("loginDescription")}</p>
           </div>
-          <div className="mt-9">
+          <div className="auth-content">
             <Suspense
               fallback={
                 <div className="h-80 animate-pulse rounded-3xl border border-[var(--border)] bg-white" />

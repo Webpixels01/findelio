@@ -1,14 +1,17 @@
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 
 export default async function SiteFooter() {
   const t = await getTranslations("Footer");
 
   return (
-    <footer className="mt-auto border-t border-[var(--border)] bg-[#001734] text-white">
+    <footer className="site-footer mt-auto border-t border-[var(--border)] bg-[#001734] text-white">
       <div className="site-container grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="text-2xl font-extrabold tracking-tight">Findelio</p>
+          <Link href="/" className="inline-flex">
+            <Image src="/findelio-logo-dark.svg" alt="Findelio" width={150} height={45} unoptimized />
+          </Link>
           <p className="mt-3 max-w-md text-white/70">{t("tagline")}</p>
         </div>
         <div>

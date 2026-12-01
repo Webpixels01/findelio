@@ -70,24 +70,26 @@ export default async function CompaniesPage({
     <>
       <SiteHeader />
 
-      <main className="page-shell bg-[var(--surface)] py-12 lg:py-16">
+      <main className="page-shell public-page directory-page bg-[var(--surface)] py-12 lg:py-16">
         <div className="site-container">
-          <p className="eyebrow">{t("eyebrow")}</p>
+          <header className="page-hero">
+            <p className="eyebrow">{t("eyebrow")}</p>
 
-          <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-                {t("title")}
-              </h1>
+            <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+                  {t("title")}
+                </h1>
+              </div>
+
+              <Link
+                href="/unternehmen#suchergebnisse"
+                className="secondary-button h-11 px-4"
+              >
+                {t("clearFilters")}
+              </Link>
             </div>
-
-            <Link
-              href="/unternehmen"
-              className="secondary-button h-11 px-4"
-            >
-              {t("clearFilters")}
-            </Link>
-          </div>
+          </header>
 
           <CompanyResults
             key={JSON.stringify([locale, filters, page, results.orderDate])}

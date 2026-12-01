@@ -27,7 +27,7 @@
     "companiesDescription": "Hier beginnt eine gute Verbindung. Finde Unternehmen, die deine Sprache sprechen.",
     "companiesAll": "Alle Unternehmen ansehen",
     "eyebrow": "Mehrsprachige Unternehmen in der Schweiz",
-    "title": "Finde Unternehmen, die deine Sprache sprechen.",
+    "title": "Finde Unternehmen, die deine <accent>Sprache sprechen.</accent>",
     "description": "Suche nach Sprache, Branche und Standort und finde passende Unternehmen in deiner Nähe.",
     "howTitle": "So funktioniert Findelio",
     "howDescription": "In drei einfachen Schritten zur passenden Firma.",
@@ -42,6 +42,7 @@
     "ctaButton": "Firma eintragen"
   },
   "Search": {
+    "title": "Wen suchst du?",
     "keyword": "Firmenname oder Stichwort",
     "keywordPlaceholder": "z. B. Müller, Treuhand oder Autoreparatur",
     "keywordHelp": "Optional. Suche nach Firmenname, Branche oder Beschreibung.",
