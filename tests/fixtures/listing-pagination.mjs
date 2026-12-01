@@ -23,6 +23,8 @@ function matches(value, filter) {
   return Object.entries(filter).every(([key, expected]) => {
     if (key === '_and') return expected.every(f => matches(value, f));
     if (key === '_or') return expected.some(f => matches(value, f));
+    if (key === '_null') return value == null;
+    if (key === '_neq') return value != null && value !== expected;
     if (key === '_eq') return value === expected;
     if (key === '_in') return expected.includes(value);
     if (key === '_nin') return !expected.includes(value);
@@ -43,11 +45,20 @@ export function reply(url, data) {
   if (data.failListings) throw new Error('Simulated Directus outage');
   const filter = JSON.parse(u.searchParams.get('filter') || '{}');
   let selected = data.listings.filter(x => matches(x, filter));
-  if (u.searchParams.has('aggregate[countDistinct]')) return { data: [{ countDistinct: { id: String(selected.length) } }] };
+  if (u.searchParams.has('aggregate[countDistinct]')) {
+    if (u.searchParams.get('groupBy[]') !== 'verification_status') throw new Error('Expected grouped listing counts');
+    const groups = new Map();
+    for (const row of selected) groups.set(row.verification_status, (groups.get(row.verification_status) || 0) + 1);
+    return { data: [...groups].map(([verification_status, count]) => ({ verification_status, countDistinct: { id: String(count) } })) };
+  }
   selected.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   const offset = Number(u.searchParams.get('offset') || 0);
   const limit = Number(u.searchParams.get('limit') || 100);
   selected = selected.slice(offset, limit < 0 ? undefined : offset + limit);
-  if (u.searchParams.get('fields') === 'id') selected = selected.map(({ id }) => ({ id }));
+  if (u.searchParams.get('fields') === 'id,verification_status') {
+    selected = selected.map(({ id, verification_status }) => ({ id, verification_status }));
+  } else if (u.searchParams.get('fields') === 'id') {
+    selected = selected.map(({ id }) => ({ id }));
+  }
   return { data: selected };
 }

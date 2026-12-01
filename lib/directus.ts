@@ -537,46 +537,66 @@ export async function getListingsPage(
 
   // Count all matching public listings, independently of the ten displayed cards.
   const [counts, industryNames, spokenLanguageNames, subscriptions, grants] = await Promise.all([
-    readListings<Array<{ countDistinct: { id: string | number } }>>({ "aggregate[countDistinct]": "id" }),
+    readListings<Array<{ verification_status: string | null; countDistinct: { id: string | number } }>>({
+      "aggregate[countDistinct]": "id", "groupBy[]": "verification_status",
+    }),
     getDirectoryTranslationMap("industries", locale),
     getDirectoryTranslationMap("spoken_languages", locale),
     getActivePremiumListingIds(),
     getActivePremiumGrantListingIds(),
   ]);
-  const total = Number(counts[0]?.countDistinct.id);
-  if (!Number.isSafeInteger(total) || total < 0) throw new Error("Invalid listing count");
+  let total = 0;
+  let verifiedCount = 0;
+  for (const group of counts) {
+    const count = Number(group.countDistinct.id);
+    if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid listing count");
+    total += count;
+    if (group.verification_status === "verified") verifiedCount += count;
+  }
   const premiumIds = [...new Set([...subscriptions, ...grants])];
 
   // Resolve only matching premium IDs. Bounded batches avoid the default 100-item
   // limit and oversized URLs; full card data is fetched only for the current page.
-  const matchingPremium: string[] = [];
+  const matchingPremium: Pick<Listing, "id" | "verification_status">[] = [];
   for (let start = 0; start < premiumIds.length; start += 100) {
     const ids = premiumIds.slice(start, start + 100);
-    const matches = await readListings<Array<{ id: string }>>(
-      { fields: "id", limit: "100", sort: "id" }, { id: { _in: ids } },
+    const matches = await readListings<typeof matchingPremium>(
+      { fields: "id,verification_status", limit: "100", sort: "id" }, { id: { _in: ids } },
     );
-    matchingPremium.push(...matches.map((item) => item.id));
+    matchingPremium.push(...matches);
   }
-  matchingPremium.sort((a, b) => dailyListingRank(a, orderDate) - dailyListingRank(b, orderDate) || a.localeCompare(b));
+  matchingPremium.sort((a, b) =>
+    Number(b.verification_status === "verified") - Number(a.verification_status === "verified") ||
+    dailyListingRank(a.id, orderDate) - dailyListingRank(b.id, orderDate) || a.id.localeCompare(b.id),
+  );
   const offset = (page - 1) * LISTINGS_PAGE_SIZE;
-  const selectedPremium = matchingPremium.slice(offset, offset + LISTINGS_PAGE_SIZE);
+  const selectedPremium = matchingPremium.slice(offset, offset + LISTINGS_PAGE_SIZE).map(item => item.id);
   const regularLimit = LISTINGS_PAGE_SIZE - selectedPremium.length;
   const regularOffset = Math.max(0, offset - matchingPremium.length);
-  const [premiumListings, regularListings] = await Promise.all([
+  const verifiedRegularCount = verifiedCount - matchingPremium.filter(item => item.verification_status === "verified").length;
+  const verifiedLimit = Math.min(regularLimit, Math.max(0, verifiedRegularCount - regularOffset));
+
+  function readRegular(limit: number, skip: number, verification: Record<string, unknown>) {
+    if (limit <= 0 || offset >= total) return [];
+    return readListings<Listing[]>(
+      { fields, limit: String(limit), offset: String(skip), sort: "name,id" },
+      premiumIds.length ? { _and: [verification, { id: { _nin: premiumIds } }] } : verification,
+    );
+  }
+  const [premiumListings, verifiedListings, otherListings] = await Promise.all([
     selectedPremium.length
       ? readListings<Listing[]>({ fields, limit: String(selectedPremium.length) }, { id: { _in: selectedPremium } })
-      : Promise.resolve([] as Listing[]),
-    regularLimit && offset < total
-      ? readListings<Listing[]>(
-          { fields, limit: String(regularLimit), offset: String(regularOffset), sort: "name,id" },
-          premiumIds.length ? { id: { _nin: premiumIds } } : undefined,
-        )
-      : Promise.resolve([] as Listing[]),
+      : [],
+    readRegular(verifiedLimit, regularOffset, { verification_status: { _eq: "verified" } }),
+    readRegular(regularLimit - verifiedLimit, Math.max(0, regularOffset - verifiedRegularCount), {
+      _or: [{ verification_status: { _neq: "verified" } }, { verification_status: { _null: true } }],
+    }),
   ]);
   const premiumById = new Map(premiumListings.map((listing) => [listing.id, listing]));
   const ordered = [
     ...selectedPremium.flatMap((id) => premiumById.has(id) ? [premiumById.get(id)!] : []),
-    ...regularListings,
+    ...verifiedListings,
+    ...otherListings,
   ];
   const localizedListings = ordered.map((listing) => {
     const premiumEnabled =

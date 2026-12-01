@@ -12,7 +12,7 @@ function docker(args, input) {
   if (result.error || result.status !== 0) throw new Error(result.stderr || result.error?.message || 'Docker failed');
   return result.stdout.trim();
 }
-const sql = input => docker(['exec', '-i', container, 'psql', '-XqAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres'], input);
+const sql = input => docker(['exec', '-i', container, 'psql', '-h', '127.0.0.1', '-XqAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres'], input);
 const quote = value => typeof value === 'number' ? String(value) : "'" + value.replaceAll("'", "''") + "'";
 function search(q, filters = {}) {
   const params = searchParameters({ locale: 'de-ch', q, ...filters });
@@ -28,7 +28,7 @@ try {
   }
   const migration = await readFile(new URL('../infra/directus/migrations/20261115_directory_search.sql', import.meta.url), 'utf8');
   sql(migration); sql(migration);
-  sql(`CREATE TABLE listings(id int PRIMARY KEY, name text, city text, postal_code text, status text, description text, description_translations jsonb, canton int);
+  sql(`CREATE TABLE listings(id int PRIMARY KEY, name text, city text, postal_code text, status text, description text, description_translations jsonb, canton int, verification_status text);
     CREATE TABLE subscriptions(listing int, plan text, status text, current_period_end timestamptz);
     CREATE TABLE premium_grants(listing int, revoked_at timestamptz, starts_at timestamptz, ends_at timestamptz);
     CREATE TABLE cantons(id int, code text);
@@ -50,7 +50,7 @@ try {
     INSERT INTO subscriptions VALUES(2,'premium','active',NULL),(3,'premium','active',NULL);
     INSERT INTO listings_industries VALUES(1,1),(2,1),(3,2);
     INSERT INTO listings_spoken_languages VALUES(1,1),(2,2),(3,1);`);
-  assert.deepEqual(search('MULLER').items.map(x=>x.id),[1,2,3], 'Exact regular name precedes premium partial and description matches');
+  assert.deepEqual(search('MULLER').items.map(x=>x.id),[2,3,1], 'Premium precedes an exact regular name; relevance orders premium matches');
   assert.deepEqual(search('muller steuer').items.map(x=>x.id),[3,2,1], 'All words must match, premium breaks equal relevance ties');
   assert.deepEqual(search('ucTovnictvo',{locale:'sk'}).items.map(x=>x.id),[2,1]);
   assert.equal(search('danove',{locale:'sk'}).total,1);
@@ -61,10 +61,12 @@ try {
   assert.equal(search('muller',{ort:'3000'}).items[0].id,2);
   for (const q of ["%' OR 1=1 --",'%', '_', 'geheim']) assert.equal(search(q).total,0);
   sql(`INSERT INTO listings SELECT n, 'Service ' || lpad(n::text,3,'0'),'Bern','3000','published','Reparatur',NULL,2 FROM generate_series(10,34) n`);
+  sql(`UPDATE listings SET verification_status = 'verified' WHERE id IN (33,32);
+    INSERT INTO premium_grants VALUES (34,NULL,NOW()-INTERVAL '1 day',NULL), (33,NULL,NOW()-INTERVAL '1 day',NULL);`);
   const pages=[1,2,3].map(page=>search('service',{page:String(page)}));
   assert.deepEqual(pages.map(p=>p.items.length),[10,10,5]);
   assert.ok(pages.every(p=>p.total===25));
-  assert.equal(new Set(pages.flatMap(p=>p.items.map(x=>x.id))).size,25);
+  assert.deepEqual(pages.flatMap(p=>p.items.map(x=>x.id)), [33,34,32,...Array.from({length:22},(_,i)=>i+10)]);
   assert.deepEqual(search('service',{page:'4'}),{total:25,items:[]});
   assert.equal(search('service',{suggest:'1'}).items.length,6);
   sql(`INSERT INTO premium_grants VALUES (1,NULL,NOW()-INTERVAL '1 day',NULL)`);

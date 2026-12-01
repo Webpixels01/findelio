@@ -44,6 +44,31 @@ test('all 137 published listings load once in pages of ten, with premium globall
   const details = data.requests.filter(u => u.pathname === '/items/listings' && u.searchParams.get('fields')?.includes('description'));
   assert(details.every(u => Number(u.searchParams.get('limit')) <= 10));
 }));
+test('homepage preview and filtered pages put verified listings first within each premium tier', async () => usingFixture(async data => {
+  const date = '2026-10-16';
+  for (const [i, listing] of data.listings.entries()) {
+    listing.verification_status = ['verified', null, 'pending'][i % 3];
+  }
+  for (const filters of [{}, { canton: 'ZH' }]) {
+    const published = data.listings.filter(x => x.status === 'published' && (!filters.canton || x.canton.code === filters.canton));
+    const expected = [];
+    for (const premium of [true, false]) {
+      for (const verified of [true, false]) {
+        const tier = published.filter(x => data.premium.includes(x.id) === premium && (x.verification_status === 'verified') === verified);
+        if (premium) tier.sort((a,b) => dailyListingRank(a.id,date) - dailyListingRank(b.id,date) || a.id.localeCompare(b.id));
+        expected.push(...tier.map(x => x.id));
+      }
+    }
+    const actual = [];
+    for (let page = 1; actual.length < expected.length; page++) {
+      const result = await getListingsPage('en', filters, page, date);
+      assert.equal(result.total, expected.length);
+      assert.ok(result.listings.length > 0);
+      actual.push(...result.listings.map(x => x.id));
+    }
+    assert.deepEqual(actual, expected);
+  }
+}));
 test('total and pages respect combined filters, blank filters, no matches and new publications', async () => usingFixture(async data => {
   const filters = { language: 'sk', industry: 'it', canton: 'ZH', location: ' zür ' };
   const result = await getListingsPage('en', filters, 1);
@@ -77,9 +102,9 @@ test('page inputs and fallback URLs remain bounded and preserve filters', () => 
 });
 
 
-test('keyword result pages preserve relevance, filters and premium display rules', async () => usingFixture(async data => {
+test('keyword result pages preserve the ranked search response, filters and premium display rules', async () => usingFixture(async data => {
   const original = global.fetch;
-  const selected = [data.listings[0].id, data.premium[0]];
+  const selected = [data.premium[0], data.listings[0].id];
   global.fetch = async url => {
     if (url.pathname.endsWith('/directory-search')) {
       assert.equal(url.searchParams.get('q'), 'Müller');
@@ -94,7 +119,7 @@ test('keyword result pages preserve relevance, filters and premium display rules
   const result = await getListingsPage('sk', { query: 'Müller', canton: 'ZH' }, 2);
   assert.equal(result.total, 25);
   assert.deepEqual(result.listings.map(item => item.id), selected);
-  assert.equal(result.listings[0].premium_features_enabled, false);
-  assert.equal(result.listings[1].premium_features_enabled, true);
+  assert.equal(result.listings[0].premium_features_enabled, true);
+  assert.equal(result.listings[1].premium_features_enabled, false);
   assert.equal(listingPageHref({ q: 'Müller & Co', kanton: 'ZH' }, 2), '/unternehmen?kanton=ZH&q=M%C3%BCller+%26+Co&page=2');
 }));

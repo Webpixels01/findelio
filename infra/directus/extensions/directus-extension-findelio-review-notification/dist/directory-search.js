@@ -36,6 +36,7 @@ export const directorySearchSql = `
 WITH query AS (SELECT lower(public.unaccent(:query)) AS term),
 profiles AS (
   SELECT l.id, l.name, l.city, p.premium,
+    l.verification_status IS NOT DISTINCT FROM 'verified' AS verified,
     lower(public.unaccent(l.name)) AS search_name,
     lower(public.unaccent(concat_ws(' ', l.name,
       regexp_replace(CASE WHEN p.premium AND :locale <> 'de-ch'
@@ -66,10 +67,10 @@ matched AS (
   WHERE NOT EXISTS (SELECT 1 FROM regexp_split_to_table(query.term, '\\s+') AS words(word)
     WHERE strpos(search_text, words.word) = 0)
 ),
-paged AS (SELECT * FROM matched ORDER BY relevance, premium DESC, search_name, id LIMIT :limit OFFSET :offset)
+paged AS (SELECT * FROM matched ORDER BY premium DESC, verified DESC, relevance, search_name, id LIMIT :limit OFFSET :offset)
 SELECT (SELECT count(*)::integer FROM matched) AS total,
   COALESCE(json_agg(json_build_object('id',id,'name',name,'city',city)
-    ORDER BY relevance, premium DESC, search_name, id), '[]'::json) AS items
+    ORDER BY premium DESC, verified DESC, relevance, search_name, id), '[]'::json) AS items
 FROM paged`;
 
 export function registerDirectorySearch(router, { database, logger }) {

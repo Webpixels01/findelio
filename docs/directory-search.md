@@ -7,10 +7,12 @@ werden berücksichtigt. Übersetzte Beschreibungen bleiben wie die Profilanzeige
 an einen aktiven Premium-Zugang gebunden.
 
 Die bisherigen Filter für Sprache, Branche, Kanton und Ort gelten zusätzlich.
-Exakte Namen, Namensanfänge und weitere Namenstreffer stehen vor sonstigen
-Treffern. Innerhalb derselben Relevanzgruppe werden Premium-Firmen bevorzugt;
-Name und ID sorgen für eine stabile Seitennavigation. Ohne Stichwort bleibt
-der bisherige Suchablauf unverändert.
+Auf der Startseite und im Verzeichnis erscheinen zuerst verifizierte Premium-Firmen,
+dann weitere Premium-Firmen, danach verifizierte Firmen ohne Premium und zuletzt
+alle übrigen Treffer. Bei Stichwörtern zählen innerhalb jeder Stufe zuerst exakte
+Namen, dann Namensanfänge, weitere Namenstreffer und schliesslich sonstige Treffer.
+Name und ID entscheiden bei gleicher Relevanz. Ohne Stichwort gilt innerhalb jeder
+Stufe die bestehende Tagesreihenfolge für Premium-Firmen, sonst die alphabetische Reihenfolge.
 
 Vorschläge erscheinen nach zwei Zeichen und 300 ms Eingabepause, mit maximal
 sechs Firmen. Sie berücksichtigen die Filter und lassen sich mit Pfeiltasten,
