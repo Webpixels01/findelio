@@ -31,45 +31,62 @@ ist ein gesonderter Ablauf und ersetzt diesen vereinbarten Standard nicht.
 Die Ausgabe `Deployment abgeschlossen.` bestätigt den erfolgreichen Abschluss.
 Bei einem Fehler die Ausgabe prüfen, bevor das Skript erneut ausgeführt wird.
 
-## Directus 12.6.1
+## Directus 12.7.0
 
-Produktion und lokale Compose-Konfiguration verwenden `directus/directus:12.6.1`.
+Produktion und lokale Compose-Konfiguration verwenden `directus/directus:12.7.0`.
 Das offizielle Image enthält die erforderliche Node.js-Laufzeit; das separate
 Frontend-Image bleibt unverändert. `LICENSE_KEY` bleibt in der Serverumgebung.
 
-Der Deployment-Check erwartet exakt 12.6.1, eine Lizenz aus der Umgebung sowie
+Der Deployment-Check erwartet exakt 12.7.0, eine Lizenz aus der Umgebung sowie
 lesbare Kantone, Branchen und Sprachen mit dem bestehenden Server-Token.
 Bei einem Fehler nach Beginn des CMS-Neustarts wird nur dann automatisch auf
-12.6.0 zurückgewechselt, wenn vor diesem Deployment tatsächlich 12.6.0 lief.
+12.6.1 zurückgewechselt, wenn vor diesem Deployment tatsächlich 12.6.1 lief.
 Anschliessend werden Version, Lizenzkonfiguration, Lesezugriffe und Website geprüft.
 Der Deployment-Befehl endet trotzdem mit einem Fehler: Das Upgrade ist dann nicht
 abgeschlossen. Bei anderen Ausgangsversionen erfolgt kein automatischer Downgrade.
 
-`bash ops/recover-directus.sh` ist der manuelle Rückweg von 12.6.1 auf 12.6.0.
+`bash ops/recover-directus.sh` ist der manuelle Rückweg von 12.7.0 auf 12.6.1.
 Er erstellt ein weiteres Backup, verwendet die vorhandene Datenbank und Uploads
 und prüft anschliessend CMS und Website. Er stellt keinen Datenbank-Dump wieder her
 und entfernt keine Migrationen. Dieser Ablauf gilt nur für diesen Versionswechsel.
-Das Compose-Image im Repository bleibt 12.6.1; ein erneutes reguläres Deployment
+Das Compose-Image im Repository bleibt 12.7.0; ein erneutes reguläres Deployment
 würde den Upgrade-Versuch wiederholen.
 
 Der isolierte Upgrade- und Rückfalltest lässt sich so ausführen:
 
 ```bash
-node scripts/test-referral-directus.mjs --isolated --upgrade-from-12-6
+node scripts/test-referral-directus.mjs --isolated --upgrade-from-12-6-1
 ```
 
 Er benötigt Docker und `LICENSE_KEY` in `.env.local`. Verwendet werden synthetische
 Daten, eine eigene PostgreSQL-Datenbank, Redis und ein lokaler Mailfänger. Nach der
-Prüfung von 12.6.0 erfolgt das Upgrade derselben Datenbank auf 12.6.1; geprüft werden
+Prüfung von 12.6.1 erfolgt das Upgrade derselben Datenbank auf 12.7.0; geprüft werden
 Lizenz, Berechtigungen, Registrierung, E-Mails, Premium-Testaktivierung,
 Besucherzählung, Rate-Limits und Zwei-Faktor-Authentifizierung. Abschliessend wird
-12.6.0 mit der durch 12.6.1 migrierten Datenbank gestartet und auf Lizenz,
+12.6.1 mit der durch 12.7.0 migrierten Datenbank gestartet und auf Lizenz,
 Lesezugriffe und Eigentümerberechtigungen geprüft. Die Testlizenz wird freigegeben
 und die Testinstanz entfernt. Dies ersetzt keinen vollständigen Test des
 Produktionsschemas oder sämtlicher Browserabläufe.
 
-Prüfstand für 12.6.1: Die automatisierten Regressionstests inklusive simuliertem
-Deployment und Rückfall sowie die Typprüfung bestehen. Der native Test mit einer
-lizenzierten Directus-Instanz wurde auf Wunsch nicht ausgeführt. Die tatsächliche
-Kompatibilität von Login, Uploads und Erweiterungen mit 12.6.1 ist damit noch nicht
-vollständig bestätigt. Die Deployment-Checks ersetzen diesen Funktionstest nicht.
+Prüfstand vom 1. Dezember 2026: 217 Regressionstests, Typprüfung und die
+simulierten Deployment- und Rückfallprüfungen bestehen. Der native Test mit
+lizenzierter Directus-Instanz hat den Wechsel 12.6.1 → 12.7.0 und zurück auf
+derselben synthetischen Datenbank erfolgreich geprüft. Registrierung,
+Bestätigungsmails samt siebentägiger Token-Laufzeit, Anmeldung, Berechtigungen,
+Premium-Testaktivierung, Rate-Limits und Zwei-Faktor-Authentifizierung bestehen.
+Produktionsdaten und ein vollständiger Browser- und Upload-Test sind damit
+weiterhin separat beim Deployment zu prüfen.
+
+### Kompatibilität mit 12.7.0
+
+Directus verarbeitet Zeitangaben nun als Millisekunden. Die Erweiterung für
+Registrierungsbestätigungen übergibt numerische Token-Laufzeiten daher mit
+expliziter `ms`-Einheit an die JWT-Bibliothek. Damit bleiben Bestätigungslinks
+sieben Tage gültig. Der Integrationstest prüft diese Laufzeit im versendeten Token.
+
+Die vorhandenen booleschen Compose-Werte verwenden `true` und `false`.
+`RATE_LIMITER_DURATION=1` ist bei Directus weiterhin eine Zahl in Sekunden.
+Die neuen Grenzen für Query-Tiefe und Filterknoten bleiben bei den
+Directus-Standardwerten.
+
+Release-Hinweise unter https://github.com/directus/directus/releases/tag/v12.7.0.

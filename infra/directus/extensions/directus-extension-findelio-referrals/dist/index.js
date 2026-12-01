@@ -57,7 +57,7 @@ async function sendVerificationMail({
     { email, scope: "pending-registration" },
     secret,
     {
-      expiresIn: tokenTtl || "7d",
+      expiresIn: typeof tokenTtl === "number" ? `${tokenTtl}ms` : tokenTtl || "7d",
       issuer: "directus",
     },
   );

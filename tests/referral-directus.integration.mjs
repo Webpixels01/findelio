@@ -64,6 +64,8 @@ try {
   assert.equal((await db('referral_redemptions').where({ user: user.id })).length, 1);
   const match = (mail.HTML + mail.Text).match(/token=([A-Za-z0-9_.-]+)/);
   assert.ok(match, 'Verification token in local mail');
+  const claims = JSON.parse(Buffer.from(match[1].split('.')[1], 'base64url').toString());
+  assert.equal(claims.exp - claims.iat, 7 * 24 * 60 * 60, 'Verification token lasts seven days');
   await request('/users/register/verify-email?token=' + encodeURIComponent(match[1]), { token: null, status: 302 });
   ok('new user, atomic redemption and real verification mail/token');
   const viEmail = `vietnamese-${suffix}@example.com`;
