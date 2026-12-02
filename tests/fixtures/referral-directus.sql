@@ -1,5 +1,5 @@
 -- Minimal business schema fixture, not a production schema export.
-CREATE TABLE organizations (id uuid PRIMARY KEY, name text, slug text UNIQUE, status text, billing_country text);
+CREATE TABLE organizations (id uuid PRIMARY KEY, name text, slug text UNIQUE, status text, billing_email text, billing_country text);
 CREATE TABLE listings (id uuid PRIMARY KEY, organization uuid REFERENCES organizations(id), name text, slug text,
  status text, published_at timestamptz, description text, street text, postal_code text, city text,
  canton uuid, public_email text, phone text, website_url text, address_visibility text, logo uuid,

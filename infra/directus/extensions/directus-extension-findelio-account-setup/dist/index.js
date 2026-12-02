@@ -68,7 +68,7 @@ const findelioAccountSetupEndpoint = {
         const schema = await getSchema();
         const organization = await database.transaction(async (trx) => {
           const user = await trx("directus_users")
-            .select("status", "role")
+            .select("status", "role", "email")
             .where("id", userId)
             .forUpdate()
             .first();
@@ -117,6 +117,7 @@ const findelioAccountSetupEndpoint = {
             name,
             slug,
             status: "active",
+            billing_email: user.email,
             billing_country: "CH",
           });
 

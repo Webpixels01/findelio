@@ -86,6 +86,7 @@ try {
   assert.equal((await db('referral_redemptions').where({ user: user.id })).length, 1);
   await request('/findelio-referrals/admin/overview', { token: userToken, status: 403 });
   const organization = await request('/findelio-account-setup', { method: 'POST', token: userToken, status: 201, body: { name: 'Test company ' + suffix } });
+  assert.equal((await db('organizations').where({ id: organization.id }).first()).billing_email, email);
   const redemption = await db('referral_redemptions').where({ user: user.id }).first();
   assert.equal(redemption.organization, organization.id);
   assert.equal(redemption.status, 'pending_approval');
