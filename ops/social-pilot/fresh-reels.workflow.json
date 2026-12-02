@@ -1,0 +1,146 @@
+{
+  "id": "FindelioFreshReels",
+  "name": "Findelio – neue Firmeneinträge als Reels",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9ec614c2-8565-4987-be96-1e3b5015691c",
+      "name": "Alle fünf Minuten",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "2-59/5 * * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "58c28d98-064e-4188-b741-92201875d7db",
+      "name": "Neue Firmen seit 18 Uhr ermitteln",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://findelio-render:8080/publication/discover",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "9dbe1e5a-ccf8-4e8e-bf69-0e5a4bb9372f",
+      "name": "Fällige Reels auswählen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.first().json.jobs.map(({ key }) => ({ json: { key } }));"
+      }
+    },
+    {
+      "id": "231210d9-046e-473e-830f-d8fdb1ec1f5e",
+      "name": "Fällige Reels veröffentlichen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://findelio-render:8080/publication/fresh/' + $json.key }}",
+        "options": {
+          "timeout": 600000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f124eb13-9cc4-4d04-80fb-bad5609cb405",
+      "name": "Ergebnisse prüfen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const failures = $input.all().filter(item => item.json.error);\nif (failures.length) throw new Error(failures.length + ' Reel-Aufträge fehlgeschlagen. Sie werden beim nächsten Lauf erneut geprüft.');\nreturn $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "Alle fünf Minuten": {
+      "main": [
+        [
+          {
+            "node": "Neue Firmen seit 18 Uhr ermitteln",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Neue Firmen seit 18 Uhr ermitteln": {
+      "main": [
+        [
+          {
+            "node": "Fällige Reels auswählen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fällige Reels auswählen": {
+      "main": [
+        [
+          {
+            "node": "Fällige Reels veröffentlichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fällige Reels veröffentlichen": {
+      "main": [
+        [
+          {
+            "node": "Ergebnisse prüfen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Zurich",
+    "saveDataSuccessExecution": "none"
+  },
+  "versionId": "b0c4f40b-3f8a-48e9-81fd-7f5477d5daa6"
+}
