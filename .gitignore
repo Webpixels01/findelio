@@ -4,6 +4,12 @@ next-env.d.ts
 out
 coverage
 
+# Exclude new files in these root-level directories.
+/musik/
+/output/
+/ops/
+/tests/
+
 .env
 .env.local
 .env.*.local
