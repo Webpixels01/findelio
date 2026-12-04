@@ -1,0 +1,22 @@
+services:
+  findelio-render:
+    build: .
+    init: true
+    shm_size: 512mb
+    restart: unless-stopped
+    user: "${PILOT_UID:-1000}:${PILOT_GID:-1000}"
+    environment:
+      HOME: /tmp
+    volumes:
+      - ${PILOT_MUSIC_FILE:?Pfad zur Envato-MP3 angeben}:/input/music.mp3:ro
+      - ./musik:/input/musik:ro
+      - ./logo-dark.svg:/app/logo-dark.svg:ro
+      - ${PILOT_LOGO_FILE:-../../public/findelio-logo-horizontal.svg}:/app/logo.svg:ro
+      - ./vorschauen:/output
+      - ./secrets:/run/findelio-secrets:ro
+    networks:
+      - n8n
+networks:
+  n8n:
+    external: true
+    name: ${N8N_NETWORK:?Name des n8n-Docker-Netzes angeben}

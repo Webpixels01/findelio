@@ -1,3 +1,4 @@
+import DirectoryKeywordSearch from "@/components/directory-keyword-search";
 import type { AppLocale } from "@/i18n/routing";
 import {
   getCantons,
@@ -7,6 +8,7 @@ import {
 import { getTranslations } from "next-intl/server";
 
 export type SearchValues = {
+  q?: string;
   sprache?: string;
   branche?: string;
   kanton?: string;
@@ -32,18 +34,19 @@ export default async function SearchForm({
 
   return (
     <form
-      action={`/${locale}/unternehmen`}
+      action={`/${locale}/unternehmen#suchergebnisse`}
       method="get"
-      className={
-        compact
-          ? "grid gap-4 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-lg shadow-[#001734]/5 md:grid-cols-2 xl:grid-cols-5"
-          : "mx-auto mt-12 grid max-w-6xl gap-4 rounded-3xl border border-[var(--border)] bg-white p-5 shadow-2xl shadow-[#001734]/8 md:grid-cols-2 xl:grid-cols-5"
-      }
+      role="search"
+      aria-label={t("title")}
+      className={compact ? "directory-search directory-search-compact" : "directory-search"}
     >
+      {!compact && <h2 className="directory-search-title">{t("title")}</h2>}
+      <DirectoryKeywordSearch key={values.q ?? ""} locale={locale} defaultValue={values.q} />
       <label className="field-group">
         <span className="field-label">{t("language")}</span>
 
         <select
+          key={`sprache-${values.sprache ?? ""}`}
           name="sprache"
           defaultValue={values.sprache ?? ""}
           className="field-control"
@@ -62,6 +65,7 @@ export default async function SearchForm({
         <span className="field-label">{t("industry")}</span>
 
         <select
+          key={`branche-${values.branche ?? ""}`}
           name="branche"
           defaultValue={values.branche ?? ""}
           className="field-control"
@@ -80,6 +84,7 @@ export default async function SearchForm({
         <span className="field-label">{t("canton")}</span>
 
         <select
+          key={`kanton-${values.kanton ?? ""}`}
           name="kanton"
           defaultValue={values.kanton ?? ""}
           className="field-control"
@@ -98,16 +103,18 @@ export default async function SearchForm({
         <span className="field-label">{t("location")}</span>
 
         <input
+          key={`ort-${values.ort ?? ""}`}
           type="search"
           name="ort"
           defaultValue={values.ort ?? ""}
           placeholder={t("locationPlaceholder")}
           className="field-control"
+          enterKeyHint="search"
         />
       </label>
 
-      <button type="submit" className="primary-button mt-auto h-12 px-5">
-        {t("submit")}
+      <button type="submit" className="primary-button search-submit">
+        {t("submit")} <span aria-hidden="true">→</span>
       </button>
     </form>
   );

@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.local
+.env.*.local
+.permissions.*
+
+secrets/
+secrets/*
+
+# logs
+*.log
+*.log.*
